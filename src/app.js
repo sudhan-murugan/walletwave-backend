@@ -5,6 +5,7 @@ const helmet = require('helmet');
 const morgan = require('morgan');
 const env = require('./config/env');
 const authRoutes = require('./routes/authRoutes');
+const userRoutes = require('./routes/userRoutes');
 const walletRoutes = require('./routes/walletRoutes');
 const transferRoutes = require('./routes/transferRoutes');
 const adminRoutes = require('./routes/adminRoutes');
@@ -21,6 +22,7 @@ app.use(morgan('dev')); // request logging
 
 app.use('/health', healthRoutes);
 app.use('/api/auth', authRoutes);
+app.use('/api/users', userRoutes);
 app.use('/api/wallet', walletRoutes);
 app.use('/api/transfers', transferRoutes);
 app.use('/api/admin', adminRoutes);

@@ -1,12 +1,8 @@
 const { body } = require('express-validator');
-const { emailRule } = require('./common');
+const { emailRule, nameRule } = require('./common');
 
 const registerRules = [
-  body('name')
-    .isString().withMessage('Name is required').bail()
-    .stripLow() // removes control characters, which PostgreSQL may reject
-    .trim()
-    .isLength({ min: 1, max: 80 }).withMessage('Name must be 1 to 80 characters'),
+  nameRule(),
   emailRule('email'),
   body('password')
     .isString().withMessage('Password is required').bail()
