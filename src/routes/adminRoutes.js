@@ -2,6 +2,8 @@ const { Router } = require('express');
 const controller = require('../controllers/adminController');
 const auth = require('../middleware/auth');
 const role = require('../middleware/role');
+const validate = require('../middleware/validate');
+const { listRules } = require('../validators/transactionValidator');
 
 const router = Router();
 
@@ -9,5 +11,6 @@ const router = Router();
 router.use(auth, role('admin'));
 
 router.get('/users', controller.listUsers);
+router.get('/transactions', listRules, validate, controller.listTransactions);
 
 module.exports = router;

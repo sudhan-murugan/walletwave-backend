@@ -1,4 +1,6 @@
+const { matchedData } = require('express-validator');
 const prisma = require('../config/prisma');
+const transactionService = require('../services/transactionService');
 const userFields = require('../utils/userFields');
 
 async function listUsers(req, res) {
@@ -6,4 +8,8 @@ async function listUsers(req, res) {
   res.json({ users });
 }
 
-module.exports = { listUsers };
+async function listTransactions(req, res) {
+  res.json(await transactionService.listAll(matchedData(req)));
+}
+
+module.exports = { listUsers, listTransactions };
