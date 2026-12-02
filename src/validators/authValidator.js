@@ -1,12 +1,5 @@
 const { body } = require('express-validator');
-
-// .bail() stops at the first failure, so later rules can rely on earlier ones.
-const email = () =>
-  body('email')
-    .isString().withMessage('Email is required').bail()
-    .trim()
-    .toLowerCase() // so Ann@x.com and ann@x.com are one account
-    .isEmail().withMessage('Enter a valid email');
+const { emailRule } = require('./common');
 
 const registerRules = [
   body('name')
@@ -14,7 +7,7 @@ const registerRules = [
     .stripLow() // removes control characters, which PostgreSQL may reject
     .trim()
     .isLength({ min: 1, max: 80 }).withMessage('Name must be 1 to 80 characters'),
-  email(),
+  emailRule('email'),
   body('password')
     .isString().withMessage('Password is required').bail()
     .isLength({ min: 8 }).withMessage('Password must be at least 8 characters')
@@ -23,7 +16,7 @@ const registerRules = [
 ];
 
 const loginRules = [
-  email(),
+  emailRule('email'),
   body('password').isString().withMessage('Password is required').bail()
     .notEmpty().withMessage('Password is required'),
 ];
