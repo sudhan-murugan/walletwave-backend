@@ -4,6 +4,8 @@ const cors = require('cors');
 const helmet = require('helmet');
 const morgan = require('morgan');
 const env = require('./config/env');
+const authRoutes = require('./routes/authRoutes');
+const adminRoutes = require('./routes/adminRoutes');
 const healthRoutes = require('./routes/healthRoutes');
 const { notFound, errorHandler } = require('./middleware/error');
 
@@ -16,6 +18,8 @@ app.use(express.json()); // parse JSON bodies into req.body
 app.use(morgan('dev')); // request logging
 
 app.use('/health', healthRoutes);
+app.use('/api/auth', authRoutes);
+app.use('/api/admin', adminRoutes);
 
 // These must come last: they handle whatever the routes above did not.
 app.use(notFound);

@@ -1,4 +1,4 @@
-// The database schema. Models (User, Wallet, Transaction) are added in later phases.
+// The database schema. The Transaction model is added in Phase 3.
 
 generator client {
   provider = "prisma-client-js"
@@ -7,4 +7,35 @@ generator client {
 // The connection URL lives in prisma.config.ts (CLI) and src/config/prisma.js (app).
 datasource db {
   provider = "postgresql"
+}
+
+enum Role {
+  user
+  admin
+}
+
+// @map / @@map keep snake_case names in PostgreSQL and camelCase names in code.
+model User {
+  id           String   @id @default(uuid()) @db.Uuid
+  name         String
+  email        String   @unique
+  passwordHash String   @map("password_hash")
+  role         Role     @default(user)
+  createdAt    DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
+  wallet       Wallet?
+
+  @@map("users")
+}
+
+model Wallet {
+  id        String   @id @default(uuid()) @db.Uuid
+  // @unique on the foreign key is what makes it one wallet per user.
+  userId    String   @unique @map("user_id") @db.Uuid
+  // DECIMAL stores exact values. Floating point cannot: 0.1 + 0.2 !== 0.3.
+  balance   Decimal  @default(0) @db.Decimal(14, 2)
+  currency  String   @default("SGD") @db.Char(3)
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
+  user      User     @relation(fields: [userId], references: [id], onDelete: Restrict)
+
+  @@map("wallets")
 }

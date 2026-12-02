@@ -4,11 +4,11 @@ REST API for WalletWave, a digital wallet where users top up a balance and send 
 
 Frontend: [walletwave-frontend](https://github.com/sudhan-murugan/walletwave-frontend)
 
-> Work in progress. Phase 1 (project scaffold) is done.
+> Work in progress. Phases 1 (scaffold) and 2 (auth) are done.
 
 ## Tech stack
 
-Node.js, Express 5, PostgreSQL, Prisma 7
+Node.js, Express 5, PostgreSQL, Prisma 7, JWT, bcrypt, express-validator
 
 ## Setup
 
@@ -27,12 +27,13 @@ Requires Node.js 22.18+ (22.x) or 24.11+, and PostgreSQL.
 
    ```bash
    npm install
-   cp .env.example .env   # then set your password in DATABASE_URL
+   cp .env.example .env   # then set DATABASE_URL and JWT_SECRET
    ```
 
-3. Run:
+3. Create the tables and run:
 
    ```bash
+   npm run prisma:deploy
    npm run dev
    ```
 
@@ -45,6 +46,8 @@ Check it: `curl http://localhost:5000/health` returns `{"status":"ok"}`.
 | `npm run dev` | Start with auto-restart |
 | `npm start` | Start normally |
 | `npm run prisma:generate` | Regenerate the Prisma client |
+| `npm run prisma:migrate` | Create a migration after a schema change (development) |
+| `npm run prisma:deploy` | Apply existing migrations |
 
 ## Environment variables
 
@@ -54,6 +57,26 @@ Check it: `curl http://localhost:5000/health` returns `{"status":"ok"}`.
 | `PORT` | API port (default 5000) |
 | `DATABASE_URL` | PostgreSQL connection string (required) |
 | `CLIENT_URL` | Frontend origin allowed by CORS |
+| `JWT_SECRET` | Signs login tokens, at least 32 characters (required) |
+| `JWT_EXPIRES_IN` | Token lifetime (default `1d`) |
+
+## API
+
+Send the token as `Authorization: Bearer <token>`.
+
+| Endpoint | Access | Purpose |
+| --- | --- | --- |
+| `GET /health` | Public | Server status |
+| `POST /api/auth/register` | Public | Create a user and wallet, returns a token |
+| `POST /api/auth/login` | Public | Returns a token |
+| `GET /api/auth/me` | Logged in | Current user |
+| `GET /api/admin/users` | Admin | List all users |
+
+Registration always creates a `user`. To make an admin in development:
+
+```sql
+UPDATE users SET role = 'admin' WHERE email = 'you@example.com';
+```
 
 ## Structure
 
