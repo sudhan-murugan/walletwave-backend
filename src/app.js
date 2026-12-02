@@ -19,7 +19,7 @@ const app = express();
 app.use(helmet()); // secure HTTP headers
 app.use(cors({ origin: env.clientUrl })); // only our frontend may call from a browser
 app.use(express.json()); // parse JSON bodies into req.body
-app.use(morgan('dev')); // request logging
+if (env.nodeEnv !== 'test') app.use(morgan('dev')); // request logging
 
 app.use('/health', healthRoutes);
 app.use('/api/auth', authRoutes);

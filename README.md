@@ -4,11 +4,11 @@ REST API for WalletWave, a digital wallet where users top up a balance and send 
 
 Frontend: [walletwave-frontend](https://github.com/sudhan-murugan/walletwave-frontend)
 
-> Work in progress. Phases 1 (scaffold), 2 (auth), 3 (wallet and top-up), 4 (transfers), 5 (user search and profile) and 6 (history and analytics) are done.
+> Work in progress. Phases 1 (scaffold), 2 (auth), 3 (wallet and top-up), 4 (transfers), 5 (user search and profile), 6 (history and analytics) and 7 (tests) are done.
 
 ## Tech stack
 
-Node.js, Express 5, PostgreSQL, Prisma 7, JWT, bcrypt, express-validator
+Node.js, Express 5, PostgreSQL, Prisma 7, JWT, bcrypt, express-validator, Jest, Supertest
 
 ## Setup
 
@@ -45,6 +45,7 @@ Check it: `curl http://localhost:5000/health` returns `{"status":"ok"}`.
 | --- | --- |
 | `npm run dev` | Start with auto-restart |
 | `npm start` | Start normally |
+| `npm test` | Run the tests |
 | `npm run prisma:generate` | Regenerate the Prisma client |
 | `npm run prisma:migrate` | Create a migration after a schema change (development) |
 | `npm run prisma:deploy` | Apply existing migrations |
@@ -56,6 +57,7 @@ Check it: `curl http://localhost:5000/health` returns `{"status":"ok"}`.
 | `NODE_ENV` | `development`, `test` or `production` |
 | `PORT` | API port (default 5000) |
 | `DATABASE_URL` | PostgreSQL connection string (required) |
+| `TEST_DATABASE_URL` | Database for the tests only. Its name must end in `_test` |
 | `CLIENT_URL` | Frontend origin allowed by CORS |
 | `JWT_SECRET` | Signs login tokens, at least 32 characters (required) |
 | `JWT_EXPIRES_IN` | Token lifetime (default `1d`) |
@@ -89,6 +91,12 @@ Registration always creates a `user`. To make an admin in development:
 ```sql
 UPDATE users SET role = 'admin' WHERE email = 'you@example.com';
 ```
+
+## Tests
+
+`npm test` creates the test database if needed, applies the migrations, and **deletes all its data** before every test. It refuses to run on a database whose name does not end in `_test`.
+
+The transfer tests prove that a failed step rolls everything back, and that simultaneous transfers can neither overdraw a balance nor deadlock.
 
 ## Structure
 

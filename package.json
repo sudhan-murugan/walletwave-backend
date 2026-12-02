@@ -10,7 +10,8 @@
     "postinstall": "prisma generate",
     "prisma:generate": "prisma generate",
     "prisma:migrate": "prisma migrate dev",
-    "prisma:deploy": "prisma migrate deploy"
+    "prisma:deploy": "prisma migrate deploy",
+    "test": "jest"
   },
   "engines": {
     "node": ">=22.18"
@@ -30,5 +31,9 @@
     "jsonwebtoken": "^9.0.3",
     "morgan": "^1.12.1",
     "prisma": "7.10.1"
+  },
+  "devDependencies": {
+    "jest": "^30.5.2",
+    "supertest": "^7.3.2"
   }
 }
