@@ -1,4 +1,4 @@
-// The database schema. The Transaction model is added in Phase 3.
+// The database schema.
 
 generator client {
   provider = "prisma-client-js"
@@ -12,6 +12,16 @@ datasource db {
 enum Role {
   user
   admin
+}
+
+enum TransactionType {
+  topup
+  transfer
+}
+
+enum TransactionStatus {
+  completed
+  failed
 }
 
 // @map / @@map keep snake_case names in PostgreSQL and camelCase names in code.
@@ -37,5 +47,29 @@ model Wallet {
   createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
   user      User     @relation(fields: [userId], references: [id], onDelete: Restrict)
 
+  // Two relations to the same model need names to tell them apart.
+  sent     Transaction[] @relation("SentTransactions")
+  received Transaction[] @relation("ReceivedTransactions")
+
   @@map("wallets")
+}
+
+model Transaction {
+  id               String            @id @default(uuid()) @db.Uuid
+  type             TransactionType
+  amount           Decimal           @db.Decimal(14, 2)
+  // Null for a top-up: the money comes from outside the system.
+  senderWalletId   String?           @map("sender_wallet_id") @db.Uuid
+  receiverWalletId String            @map("receiver_wallet_id") @db.Uuid
+  status           TransactionStatus
+  note             String?
+  createdAt        DateTime          @default(now()) @map("created_at") @db.Timestamptz(3)
+  // Restrict: a wallet with history can never be deleted.
+  senderWallet     Wallet?           @relation("SentTransactions", fields: [senderWalletId], references: [id], onDelete: Restrict)
+  receiverWallet   Wallet            @relation("ReceivedTransactions", fields: [receiverWalletId], references: [id], onDelete: Restrict)
+
+  // Makes "my transactions, newest first" fast.
+  @@index([senderWalletId, createdAt])
+  @@index([receiverWalletId, createdAt])
+  @@map("transactions")
 }

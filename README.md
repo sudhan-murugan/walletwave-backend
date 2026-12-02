@@ -4,7 +4,7 @@ REST API for WalletWave, a digital wallet where users top up a balance and send 
 
 Frontend: [walletwave-frontend](https://github.com/sudhan-murugan/walletwave-frontend)
 
-> Work in progress. Phases 1 (scaffold) and 2 (auth) are done.
+> Work in progress. Phases 1 (scaffold), 2 (auth) and 3 (wallet and top-up) are done.
 
 ## Tech stack
 
@@ -70,7 +70,11 @@ Send the token as `Authorization: Bearer <token>`.
 | `POST /api/auth/register` | Public | Create a user and wallet, returns a token |
 | `POST /api/auth/login` | Public | Returns a token |
 | `GET /api/auth/me` | Logged in | Current user |
+| `GET /api/wallet` | Logged in | Balance and currency |
+| `POST /api/wallet/topup` | Logged in | Add money: `{"amount": "10.50"}`, up to 10000.00 |
 | `GET /api/admin/users` | Admin | List all users |
+
+Amounts are strings with at most 2 decimal places, so they never become floating-point numbers. Top-ups are simulated: no real payment is taken.
 
 Registration always creates a `user`. To make an admin in development:
 
