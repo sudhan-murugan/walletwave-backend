@@ -1,0 +1,10 @@
+// The database schema. Models (User, Wallet, Transaction) are added in later phases.
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+// The connection URL lives in prisma.config.ts (CLI) and src/config/prisma.js (app).
+datasource db {
+  provider = "postgresql"
+}

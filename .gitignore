@@ -1,0 +1,15 @@
+node_modules/
+coverage/
+logs/
+*.log
+
+# Secrets: only .env.example is committed
+.env
+.env.*
+!.env.example
+
+# Editor / OS
+.vscode/
+.idea/
+.qodo/
+.DS_Store

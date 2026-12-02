@@ -1,0 +1,24 @@
+// Builds the Express app without starting it, so tests can import it directly.
+const express = require('express');
+const cors = require('cors');
+const helmet = require('helmet');
+const morgan = require('morgan');
+const env = require('./config/env');
+const healthRoutes = require('./routes/healthRoutes');
+const { notFound, errorHandler } = require('./middleware/error');
+
+const app = express();
+
+// Middleware runs top to bottom on every request.
+app.use(helmet()); // secure HTTP headers
+app.use(cors({ origin: env.clientUrl })); // only our frontend may call from a browser
+app.use(express.json()); // parse JSON bodies into req.body
+app.use(morgan('dev')); // request logging
+
+app.use('/health', healthRoutes);
+
+// These must come last: they handle whatever the routes above did not.
+app.use(notFound);
+app.use(errorHandler);
+
+module.exports = app;
