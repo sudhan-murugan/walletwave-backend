@@ -3,7 +3,9 @@ const express = require('express');
 const cors = require('cors');
 const helmet = require('helmet');
 const morgan = require('morgan');
+const swaggerUi = require('swagger-ui-express');
 const env = require('./config/env');
+const openapi = require('./docs/openapi');
 const authRoutes = require('./routes/authRoutes');
 const userRoutes = require('./routes/userRoutes');
 const walletRoutes = require('./routes/walletRoutes');
@@ -24,6 +26,10 @@ app.use(helmet()); // secure HTTP headers
 app.use(cors({ origin: env.clientUrl })); // only our frontend may call from a browser
 app.use(express.json()); // parse JSON bodies into req.body
 if (env.nodeEnv !== 'test') app.use(morgan('dev')); // request logging
+
+// API documentation: the interactive page and the raw spec.
+app.get('/api/docs.json', (req, res) => res.json(openapi));
+app.use('/api/docs', swaggerUi.serve, swaggerUi.setup(openapi, { customSiteTitle: 'WalletWave API' }));
 
 app.use('/health', healthRoutes);
 app.use('/api/auth', authRoutes);
