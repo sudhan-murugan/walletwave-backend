@@ -15,6 +15,10 @@ const { notFound, errorHandler } = require('./middleware/error');
 
 const app = express();
 
+// Render (like most hosts) sits a proxy in front of the app. Trusting one proxy hop
+// makes req.ip the visitor's address instead of the proxy's.
+app.set('trust proxy', 1);
+
 // Middleware runs top to bottom on every request.
 app.use(helmet()); // secure HTTP headers
 app.use(cors({ origin: env.clientUrl })); // only our frontend may call from a browser

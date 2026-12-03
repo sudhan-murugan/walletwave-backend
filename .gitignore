@@ -13,3 +13,4 @@ logs/
 .idea/
 .qodo/
 .DS_Store
+*.code-workspace
