@@ -5,8 +5,11 @@ REST API for WalletWave, a digital wallet where users top up a balance, send mon
 The focus is **moving money safely**: every money movement is one database transaction, transfers lock the wallets they touch, and automated tests prove that simultaneous transfers cannot overdraw a balance.
 
 - **Frontend:** [walletwave-frontend](https://github.com/sudhan-murugan/walletwave-frontend)
-- **Live demo:** links will be added after deployment
+- **Live demo:** https://walletwave-2twq.onrender.com
+- **Live API docs:** https://walletwave-api.onrender.com/api/docs
 - **API docs:** Swagger UI at `/api/docs` (raw spec at `/api/docs.json`)
+
+The free hosting sleeps when idle, so the first request can take up to a minute.
 
 ## Tech stack
 
